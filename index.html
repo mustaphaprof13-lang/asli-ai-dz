@@ -412,7 +412,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- Card 3: Counterfeit Alert -->
           <div role="button" tabindex="0" onclick="runSampleCheck(&#39;sneakers&#39;)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary flex flex-col justify-between gap-gutter-md cursor-pointer">
             <div class="flex items-center gap-gutter-md">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDAFOgpLIVk389wQGjpXkaPf6xL8sfDtlf1ZXKJn8IL6jh3mG9eB8X2Pi9vGATOChy0aIwZjcGJpvPcxxebHUoENyFagpvCr8JhKVASDcU0f5wLdsiDEdh5fEQG5FDJlZNMkgQgZWgtnfBDlTJboD4vmyJJqLE8XsYyMcuEV7Du7SuwxLeWEfeEVMogU90IpcvYWtaVH-Kg04tRJuOzKVP7u84lOTJgkMP5VYpBXs9dM9dYg7LRbIPbEg" alt="حذاء Nike Pegasus 41" class="w-16 h-16 rounded-lg object-cover bg-surface-container-low shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9NbiPjcweypIlYkGkkSgm5OqpdA8E8LEYN5QUa_27QO7g6Xek6cztocHsy1JjgWyCSwLj7WpQ4m8r5AbbZBvvI2b2l9TCj1BONxQR1kMlxB08E_dbuvKRc_NCmqLYegpynEvhfHaPyVwIY5J20vcJv9MYtRZefG8WiyoAnXTi6PyPYpIF-Nuuw1Zow5Sg29Mxb89qCB_mDu5xhG0L67RZYpxIMxDVtVrw0D2j9lSFazYzmveoROg1oQ" alt="حذاء Nike Pegasus 41" class="w-16 h-16 rounded-lg object-cover bg-surface-container-low shrink-0">
               <div class="flex flex-col gap-gutter-xs">
                 <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Nike Pegasus 41</h3>
                 <span class="bg-error-container text-on-error-container px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm self-start" data-design-text-token="label-sm">مقلّد محتمل</span>
@@ -819,6 +819,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cloud_sync</span>
                   <span>ربط Google Sheets</span>
                 </button>
+                <button type="button" id="admin-creds-btn" hidden onclick="toggleAdminCredsBox()" class="inline-flex items-center gap-gutter-xs bg-surface-container-low text-on-surface border border-outline-variant px-gutter-md py-gutter-xs rounded-full font-label text-label-sm hover:bg-surface-container" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">manage_accounts</span>
+                  <span>إعدادات الدخول</span>
+                </button>
                 <button type="button" id="admin-lock-btn" hidden onclick="lockAdminPanel()" class="inline-flex items-center gap-gutter-xs bg-surface-container-low text-on-surface border border-outline-variant px-gutter-md py-gutter-xs rounded-full font-label text-label-sm hover:bg-surface-container" data-design-text-token="label-sm">
                   <span class="material-symbols-outlined text-title-lg" aria-hidden="true">lock</span>
                   <span>قفل اللوحة</span>
@@ -845,7 +849,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <input id="admin-pin-input" type="password" dir="ltr" placeholder="2026" onkeydown="if(event.key===&#39;Enter&#39;)unlockAdminPanel()" class="w-full bg-surface-container-lowest border border-outline-variant rounded-md px-gutter-md py-gutter-xs font-mono text-mono-md text-on-surface focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
                 </label>
                 <div class="sm:col-span-3">
-                  <button type="button" onclick="unlockAdminPanel()" class="w-full bg-primary text-on-primary px-gutter-md py-gutter-xs rounded-full font-label text-label-sm hover:bg-primary-container" data-design-text-token="label-sm">دخول للوحة الإدارة</button>
+                  <button type="button" id="admin-login-btn" onclick="unlockAdminPanel()" class="w-full bg-primary text-on-primary px-gutter-md py-gutter-xs rounded-full font-label text-label-sm hover:bg-primary-container" data-design-text-token="label-sm">دخول للوحة الإدارة</button>
                 </div>
               </div>
             </div>
@@ -895,11 +899,40 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <details class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-sm">
                 <summary class="font-label text-label-sm text-primary cursor-pointer">كيف أحصل على الرابط؟ (كود Apps Script الجاهز للنسخ)</summary>
                 <div class="mt-gutter-sm flex flex-col gap-gutter-xs">
-                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">في جدول Google Sheets افتح: الإضافات (Extensions) ← Apps Script، الصق الكود التالي ثم اختر Deploy ← New deployment ← Web app (Who has access: Anyone):</p>
-                  <pre id="apps-script-code" dir="ltr" class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-sm font-mono text-mono-md text-on-surface whitespace-pre-wrap">function doPost(e){var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();var d=JSON.parse(e.postData.contents);s.appendRow([new Date(),d.name,d.phone,d.plan,d.price,d.status]);return ContentService.createTextOutput(&#34;OK&#34;);}</pre>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">في جدول Google Sheets افتح: الإضافات (Extensions) ← Apps Script، الصق الكود التالي ثم اختر Deploy ← Manage deployments (New version / Anyone):</p>
+                  <pre id="apps-script-code" dir="ltr" class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-sm font-mono text-mono-md text-on-surface whitespace-pre-wrap">function doPost(e){var ss=SpreadsheetApp.getActiveSpreadsheet();var d=JSON.parse(e.postData.contents);var a=ss.getSheetByName(&#34;Admin&#34;);if(!a){a=ss.insertSheet(&#34;Admin&#34;);a.appendRow([&#34;Email&#34;,&#34;Password&#34;]);a.appendRow([&#34;admin@asli-ai.dz&#34;,&#34;2026&#34;]);}if(d.action===&#34;login&#34;){var em=String(a.getRange(&#34;A2&#34;).getValue()).trim().toLowerCase();var pw=String(a.getRange(&#34;B2&#34;).getValue()).trim();var ok=(String(d.email||&#34;&#34;).trim().toLowerCase()===em&amp;&amp;String(d.password||&#34;&#34;).trim()===pw);return ContentService.createTextOutput(JSON.stringify({ok:ok})).setMimeType(ContentService.MimeType.JSON);}if(d.action===&#34;updateCreds&#34;){a.getRange(&#34;A2&#34;).setValue(String(d.email||&#34;&#34;).trim().toLowerCase());a.getRange(&#34;B2&#34;).setValue(String(d.password||&#34;&#34;).trim());return ContentService.createTextOutput(JSON.stringify({ok:true})).setMimeType(ContentService.MimeType.JSON);}var s=ss.getSheets()[0];s.appendRow([new Date(),d.name,d.phone,d.plan,d.price,d.status]);return ContentService.createTextOutput(JSON.stringify({ok:true})).setMimeType(ContentService.MimeType.JSON);}</pre>
                   <button type="button" onclick="copyAppsScriptCode()" class="self-start bg-surface-container-low text-primary border border-outline-variant px-gutter-md py-gutter-xs rounded-full font-label text-label-sm hover:bg-surface-container" data-design-text-token="label-sm">نسخ كود Apps Script</button>
                 </div>
               </details>
+            </div>
+
+            <!-- Admin Login Credentials Settings -->
+            <div id="admin-creds-box" hidden class="bg-surface-container-low border border-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-primary" aria-hidden="true">manage_accounts</span>
+                  <span class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">تغيير بيانات دخول المشرف</span>
+                </div>
+                <span id="admin-creds-status" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">يُحفظ البريد وكلمة المرور محلياً في هذا المتصفح</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">البريد الإلكتروني الجديد</span>
+                  <input id="admin-new-email" type="email" dir="ltr" placeholder="admin@asli-ai.dz" class="w-full bg-surface-container-lowest border border-outline-variant rounded-md px-gutter-sm py-gutter-xs font-mono text-mono-md text-on-surface focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">كلمة المرور الجديدة (4 أحرف+)</span>
+                  <input id="admin-new-password" type="password" dir="ltr" placeholder="••••••" class="w-full bg-surface-container-lowest border border-outline-variant rounded-md px-gutter-sm py-gutter-xs font-mono text-mono-md text-on-surface focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">تأكيد كلمة المرور</span>
+                  <input id="admin-confirm-password" type="password" dir="ltr" placeholder="••••••" class="w-full bg-surface-container-lowest border border-outline-variant rounded-md px-gutter-sm py-gutter-xs font-mono text-mono-md text-on-surface focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+                </label>
+              </div>
+              <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+                <button type="button" onclick="toggleAdminCredsBox()" class="bg-surface-container-lowest text-on-surface border border-outline-variant px-gutter-md py-gutter-xs rounded-full font-label text-label-sm" data-design-text-token="label-sm">إغلاق</button>
+                <button type="button" onclick="saveAdminCredentials()" class="bg-primary text-on-primary px-gutter-md py-gutter-xs rounded-full font-label text-label-sm hover:bg-primary-container" data-design-text-token="label-sm">حفظ بيانات الدخول</button>
+              </div>
             </div>
 
             <!-- Admin Search & Status Filter Bar -->
@@ -1023,7 +1056,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </nav>
   </div>
 
-  <script data-stitch-original-script="a53644faf3b0303a===../../images/product_headphones.jpg|||ccd1cee1f9f699db===../../images/product_serum.jpg|||fd63c7147738ea7b===../../images/product_sneakers.jpg">
+  <script data-stitch-original-script="a53644faf3b0303a===../../images/product_headphones.jpg|||ccd1cee1f9f699db===../../images/product_serum.jpg|||3aa3d881c632bcd9===../../images/product_sneakers.jpg">
     const SAMPLES = {
       headphones: {
         category: 'إلكترونيات • Sony',
@@ -1055,7 +1088,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         category: 'أحذية رياضية • Nike',
         title: 'Nike Air Zoom Pegasus 41',
         barcode: 'UPC: 196975812041',
-        image: 'https://lh3.googleusercontent.com/aida/ALJJyrDAFOgpLIVk389wQGjpXkaPf6xL8sfDtlf1ZXKJn8IL6jh3mG9eB8X2Pi9vGATOChy0aIwZjcGJpvPcxxebHUoENyFagpvCr8JhKVASDcU0f5wLdsiDEdh5fEQG5FDJlZNMkgQgZWgtnfBDlTJboD4vmyJJqLE8XsYyMcuEV7Du7SuwxLeWEfeEVMogU90IpcvYWtaVH-Kg04tRJuOzKVP7u84lOTJgkMP5VYpBXs9dM9dYg7LRbIPbEg',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrD9NbiPjcweypIlYkGkkSgm5OqpdA8E8LEYN5QUa_27QO7g6Xek6cztocHsy1JjgWyCSwLj7WpQ4m8r5AbbZBvvI2b2l9TCj1BONxQR1kMlxB08E_dbuvKRc_NCmqLYegpynEvhfHaPyVwIY5J20vcJv9MYtRZefG8WiyoAnXTi6PyPYpIF-Nuuw1Zow5Sg29Mxb89qCB_mDu5xhG0L67RZYpxIMxDVtVrw0D2j9lSFazYzmveoROg1oQ',
         badgeClass: 'bg-error-container text-on-error-container',
         badgeIcon: 'gpp_maybe',
         badgeText: 'مقلّد محتمل (تنبيه)',
@@ -1442,27 +1475,73 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (lockBox && !lockBox.hidden && emailInput) emailInput.focus();
       }, 80);
     }
-    function unlockAdminPanel() {
-      const email = (document.getElementById('admin-email-input').value || '').trim();
+    function getAdminCredentials() {
+      return {
+        email: (localStorage.getItem('asli_admin_email') || 'admin@asli-ai.dz').trim().toLowerCase(),
+        pass: localStorage.getItem('asli_admin_pass') || '2026'
+      };
+    }
+    function showAdminUnlockedUI() {
+      const err = document.getElementById('admin-pin-error');
+      document.getElementById('admin-lock-box').hidden = true;
+      document.getElementById('admin-filter-bar').hidden = false;
+      document.getElementById('admin-queue-content').hidden = false;
+      document.getElementById('admin-pending-count').hidden = false;
+      document.getElementById('admin-add-btn').hidden = false;
+      document.getElementById('admin-export-btn').hidden = false;
+      document.getElementById('admin-sheets-btn').hidden = false;
+      document.getElementById('admin-creds-btn').hidden = false;
+      document.getElementById('admin-lock-btn').hidden = false;
+      const savedUrl = localStorage.getItem('asli_sheets_webhook') || DEFAULT_SHEETS_WEBHOOK;
+      const urlInput = document.getElementById('admin-sheets-url');
+      if (urlInput && savedUrl) urlInput.value = savedUrl;
+      err.textContent = 'أدخل البريد الإلكتروني وكلمة المرور لفتح طلبات التفعيل (تجربة: admin@asli-ai.dz / 2026)';
+      err.className = 'font-body text-body-sm text-on-surface-variant';
+    }
+    async function unlockAdminPanel() {
+      const email = (document.getElementById('admin-email-input').value || '').trim().toLowerCase();
       const pin = (document.getElementById('admin-pin-input').value || '').trim();
       const err = document.getElementById('admin-pin-error');
-      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-      if (emailValid && (pin === '2026' || pin.length >= 4)) {
-        document.getElementById('admin-lock-box').hidden = true;
-        document.getElementById('admin-filter-bar').hidden = false;
-        document.getElementById('admin-queue-content').hidden = false;
-        document.getElementById('admin-pending-count').hidden = false;
-        document.getElementById('admin-add-btn').hidden = false;
-        document.getElementById('admin-export-btn').hidden = false;
-        document.getElementById('admin-sheets-btn').hidden = false;
-        document.getElementById('admin-lock-btn').hidden = false;
-        const savedUrl = localStorage.getItem('asli_sheets_webhook') || DEFAULT_SHEETS_WEBHOOK;
-        const urlInput = document.getElementById('admin-sheets-url');
-        if (urlInput && savedUrl) urlInput.value = savedUrl;
-        err.textContent = 'أدخل البريد الإلكتروني وكلمة المرور لفتح طلبات التفعيل (تجربة: admin@asli-ai.dz / 2026)';
+      const btn = document.getElementById('admin-login-btn');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || pin.length < 4) {
+        err.textContent = 'يرجى إدخال بريد إلكتروني صحيح وكلمة مرور (4 أحرف على الأقل)';
+        err.className = 'font-body text-body-sm text-error';
+        return;
+      }
+      const url = getSheetsWebhookUrl();
+      if (/^https:\/\/.+/i.test(url)) {
+        if (btn) { btn.disabled = true; btn.textContent = 'جاري التحقق من Google Sheets...'; }
+        err.textContent = 'جاري التحقق من بيانات الدخول عبر Google Sheets...';
         err.className = 'font-body text-body-sm text-on-surface-variant';
+        try {
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'login', email, password: pin })
+          });
+          const text = await res.text();
+          let data = null;
+          try { data = JSON.parse(text); } catch (_) {}
+          if (data && typeof data.ok === 'boolean') {
+            if (data.ok) {
+              localStorage.setItem('asli_admin_email', email);
+              localStorage.setItem('asli_admin_pass', pin);
+              showAdminUnlockedUI();
+            } else {
+              err.textContent = 'البريد الإلكتروني أو كلمة المرور غير صحيحة في Google Sheets';
+              err.className = 'font-body text-body-sm text-error';
+            }
+            if (btn) { btn.disabled = false; btn.textContent = 'دخول للوحة الإدارة'; }
+            return;
+          }
+        } catch (_) {}
+        if (btn) { btn.disabled = false; btn.textContent = 'دخول للوحة الإدارة'; }
+      }
+      const creds = getAdminCredentials();
+      if (email === creds.email && pin === creds.pass) {
+        showAdminUnlockedUI();
       } else {
-        err.textContent = 'يرجى إدخال بريد إلكتروني صحيح وكلمة مرور (4 أحرف على الأقل، مثال: admin@asli-ai.dz / 2026)';
+        err.textContent = 'البريد الإلكتروني أو كلمة المرور غير صحيحة';
         err.className = 'font-body text-body-sm text-error';
       }
     }
@@ -1472,14 +1551,74 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('admin-lock-box').hidden = false;
       document.getElementById('admin-add-form').hidden = true;
       document.getElementById('admin-sheets-box').hidden = true;
+      document.getElementById('admin-creds-box').hidden = true;
       document.getElementById('admin-filter-bar').hidden = true;
       document.getElementById('admin-queue-content').hidden = true;
       document.getElementById('admin-pending-count').hidden = true;
       document.getElementById('admin-add-btn').hidden = true;
       document.getElementById('admin-export-btn').hidden = true;
       document.getElementById('admin-sheets-btn').hidden = true;
+      document.getElementById('admin-creds-btn').hidden = true;
       document.getElementById('admin-lock-btn').hidden = true;
       document.getElementById('admin-csv-preview').hidden = true;
+    }
+    function toggleAdminCredsBox() {
+      const box = document.getElementById('admin-creds-box');
+      box.hidden = !box.hidden;
+      if (!box.hidden) {
+        const creds = getAdminCredentials();
+        const emailEl = document.getElementById('admin-new-email');
+        if (emailEl) emailEl.value = creds.email;
+        document.getElementById('admin-new-password').value = '';
+        document.getElementById('admin-confirm-password').value = '';
+        const st = document.getElementById('admin-creds-status');
+        st.textContent = 'يُحفظ البريد وكلمة المرور في Google Sheets وهذا المتصفح';
+        st.className = 'font-body text-body-sm text-on-surface-variant';
+      }
+    }
+    async function saveAdminCredentials() {
+      const newEmail = (document.getElementById('admin-new-email').value || '').trim().toLowerCase();
+      const newPass = (document.getElementById('admin-new-password').value || '').trim();
+      const confirmPass = (document.getElementById('admin-confirm-password').value || '').trim();
+      const st = document.getElementById('admin-creds-status');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail)) {
+        st.textContent = 'يرجى إدخال بريد إلكتروني صحيح';
+        st.className = 'font-body text-body-sm text-error';
+        return;
+      }
+      if (newPass.length < 4) {
+        st.textContent = 'كلمة المرور يجب أن تكون 4 أحرف على الأقل';
+        st.className = 'font-body text-body-sm text-error';
+        return;
+      }
+      if (newPass !== confirmPass) {
+        st.textContent = 'كلمتا المرور غير متطابقتين';
+        st.className = 'font-body text-body-sm text-error';
+        return;
+      }
+      localStorage.setItem('asli_admin_email', newEmail);
+      localStorage.setItem('asli_admin_pass', newPass);
+      const url = getSheetsWebhookUrl();
+      let syncedToSheets = false;
+      if (/^https:\/\/.+/i.test(url)) {
+        st.textContent = 'جاري حفظ بيانات الدخول في Google Sheets...';
+        st.className = 'font-body text-body-sm text-on-surface-variant';
+        try {
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'updateCreds', email: newEmail, password: newPass })
+          });
+          const data = await res.json().catch(() => null);
+          if (data && data.ok) syncedToSheets = true;
+        } catch (_) {}
+      }
+      document.getElementById('admin-new-password').value = '';
+      document.getElementById('admin-confirm-password').value = '';
+      st.textContent = syncedToSheets
+        ? 'تم حفظ بيانات الدخول الجديدة في Google Sheets بنجاح!'
+        : 'تم الحفظ محلياً (حدّث كود Apps Script في Google Sheets لتفعيل المزامنة السحابية)';
+      st.className = 'font-label text-label-sm text-primary';
     }
     const DEFAULT_SHEETS_WEBHOOK = 'https://script.google.com/macros/s/AKfycbw6cO93Kr-OrZsgfV63O8Y0b42Rw0EvC09KgnWW3SIwpnFnIsH5gYXvelJ9mizyNrOv/exec';
     function getSheetsWebhookUrl() {
